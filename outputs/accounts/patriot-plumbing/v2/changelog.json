@@ -1,0 +1,97 @@
+{
+  "account_id": "patriot-plumbing",
+  "company_name": "Patriot Plumbing Co",
+  "version_from": "v1",
+  "version_to": "v2",
+  "timestamp": "2026-03-04T18:09:40.883Z",
+  "total_changes": 6,
+  "changes": [
+    {
+      "field": "emergency_definition",
+      "action": "UPDATED",
+      "source": "onboarding",
+      "old_value": [
+        "burst pipe",
+        "sewer backup"
+      ],
+      "new_value": [
+        "burst pipes",
+        "sewer backups",
+        "gas leaks",
+        "no hot water if infant or elderly person in the house"
+      ]
+    },
+    {
+      "field": "emergency_routing_rules",
+      "action": "UPDATED",
+      "source": "onboarding",
+      "old_value": {
+        "contacts": [
+          {
+            "name": "Dave",
+            "phone": null,
+            "role": "Owner",
+            "priority": 1
+          },
+          {
+            "name": "Senior Tech",
+            "phone": null,
+            "role": "Senior Tech",
+            "priority": 2
+          }
+        ],
+        "fallback": null
+      },
+      "new_value": {
+        "contacts": [
+          {
+            "name": "Dave",
+            "phone": "555-019-4455",
+            "role": "owner",
+            "priority": 1
+          }
+        ],
+        "fallback": "instruct caller to shut off main water valve if leak, and Patriot Plumbing will call back in 5 minutes"
+      }
+    },
+    {
+      "field": "non_emergency_routing_rules",
+      "action": "UPDATED",
+      "source": "onboarding",
+      "old_value": {
+        "action": "wait until morning",
+        "details": null
+      },
+      "new_value": {
+        "action": "take detailed message with name, phone, address, and issue",
+        "details": "no transfers during business hours, just message taking for review in batches"
+      }
+    },
+    {
+      "field": "integration_constraints",
+      "action": "UPDATED",
+      "source": "onboarding",
+      "old_value": [
+        "QuickBooks for invoicing",
+        "shared Google Calendar for scheduling"
+      ],
+      "new_value": [
+        "do not service outside of Maricopa County"
+      ]
+    },
+    {
+      "field": "office_hours_flow_summary",
+      "action": "ADDED",
+      "source": "onboarding",
+      "old_value": null,
+      "new_value": "AI takes detailed messages for lead collection, no transfers"
+    },
+    {
+      "field": "notes",
+      "action": "UPDATED",
+      "source": "onboarding",
+      "old_value": "current phone system is not working well, owner wants emergency calls to be handled promptly",
+      "new_value": "Patriot Plumbing has specific emergency triggers and routing rules, and does not service outside of Maricopa County"
+    }
+  ]
+}

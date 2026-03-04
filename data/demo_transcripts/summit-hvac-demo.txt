@@ -1,0 +1,35 @@
+Demo Call Transcript - Summit HVAC Services
+
+Clara Sales Rep: Hi, thanks for joining. Tell me a bit about Summit HVAC and what you're dealing with on the phones.
+
+Lisa (Owner): Hey, so we're Summit HVAC Services. We're in Denver, Colorado. We do heating, ventilation, and air conditioning for residential and commercial clients. Installation, repair, and maintenance.
+
+Clara Sales Rep: And what's your main pain point with call handling?
+
+Lisa: Honestly it's the volume. During summer and winter, our phones are ringing off the hook. My receptionist can't keep up. Calls get missed, people get put on hold too long, and some just hang up. We're losing business.
+
+Clara Sales Rep: That's a common problem in HVAC. What about after-hours calls?
+
+Lisa: We do get emergency calls. If someone's AC goes out in July or their heater dies in January, that's an emergency for them. We have an on-call technician but right now there's no good way to route those calls to them after hours.
+
+Clara Sales Rep: So ideally, what would you want Clara to do?
+
+Lisa: During business hours, just answer the phone professionally, figure out what they need, and either transfer them to the right person or take a message. After hours, if it's a heating or cooling emergency, get them to our on-call tech. If it's not urgent, take their info.
+
+Clara Sales Rep: Makes sense. And your hours?
+
+Lisa: Monday through Friday, 7:30 AM to 5:30 PM. Mountain time.
+
+Clara Sales Rep: Do you have any specific systems or software you use?
+
+Lisa: We use Housecall Pro for scheduling and dispatching.
+
+Clara Sales Rep: Great. Let me play you a quick demo...
+
+[Demo plays]
+
+Lisa: That sounds great. One question, can it handle scheduling directly or would it just take messages?
+
+Clara Sales Rep: Great question. We can configure it to collect all the info needed for scheduling and your team can confirm from there. Full scheduling integration is something we can discuss during onboarding.
+
+Lisa: Perfect. Let's move forward.

@@ -1,0 +1,77 @@
+{
+  "account_id": "summit-hvac",
+  "company_name": "Summit HVAC Services",
+  "version_from": "v1",
+  "version_to": "v2",
+  "timestamp": "2026-03-04T18:09:42.126Z",
+  "total_changes": 4,
+  "changes": [
+    {
+      "field": "emergency_routing_rules",
+      "action": "UPDATED",
+      "source": "onboarding",
+      "old_value": {
+        "contacts": [
+          {
+            "name": "on-call technician",
+            "phone": null,
+            "role": "technician",
+            "priority": 1
+          }
+        ],
+        "fallback": null
+      },
+      "new_value": {
+        "contacts": [
+          {
+            "name": "on-call",
+            "phone": "555-012-9988",
+            "role": null,
+            "priority": 1
+          }
+        ],
+        "fallback": null
+      }
+    },
+    {
+      "field": "call_transfer_rules",
+      "action": "ADDED",
+      "source": "onboarding",
+      "old_value": {
+        "timeout_seconds": null,
+        "retries": null,
+        "failure_message": null
+      },
+      "new_value": {
+        "timeout_seconds": null,
+        "retries": null,
+        "failure_message": "Apologize and promise immediate callback"
+      }
+    },
+    {
+      "field": "questions_or_unknowns",
+      "action": "UPDATED",
+      "source": "onboarding",
+      "old_value": [
+        "on-call technician's phone number",
+        "specific details on non-emergency call handling"
+      ],
+      "new_value": [
+        "Business hours",
+        "Office address",
+        "Services supported",
+        "Emergency definition",
+        "Non-emergency routing rules",
+        "Call transfer rules",
+        "Integration constraints"
+      ]
+    },
+    {
+      "field": "notes",
+      "action": "UPDATED",
+      "source": "onboarding",
+      "old_value": "demo call, preliminary data, potential for further discussion during onboarding",
+      "new_value": "Limited information provided during onboarding call"
+    }
+  ]
+}

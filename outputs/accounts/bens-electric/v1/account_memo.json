@@ -1,0 +1,65 @@
+{
+  "company_name": "Ben's Electric",
+  "business_hours": {
+    "days": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "start": "08:00",
+    "end": "17:00",
+    "timezone": "America/Chicago"
+  },
+  "office_address": null,
+  "services_supported": [
+    "residential electrical work",
+    "commercial electrical work",
+    "panel upgrades",
+    "rewiring",
+    "new construction electrical",
+    "lighting",
+    "generators",
+    "emergency electrical repairs"
+  ],
+  "emergency_definition": [
+    "power outage",
+    "sparking wires",
+    "burning smell",
+    "something dangerous"
+  ],
+  "emergency_routing_rules": {
+    "contacts": [
+      {
+        "name": "on-call tech",
+        "phone": null,
+        "role": "on-call tech",
+        "priority": 1
+      }
+    ],
+    "fallback": null
+  },
+  "non_emergency_routing_rules": {
+    "action": "take their info and call them back the next business day",
+    "details": null
+  },
+  "call_transfer_rules": {
+    "timeout_seconds": null,
+    "retries": null,
+    "failure_message": null
+  },
+  "integration_constraints": [],
+  "after_hours_flow_summary": "route emergency calls to on-call tech, non-emergency calls are handled the next business day",
+  "office_hours_flow_summary": null,
+  "questions_or_unknowns": [
+    "on-call tech's phone number",
+    "office address",
+    "exact routing rules"
+  ],
+  "notes": "multilingual support options are available, onboarding call will be scheduled to get all specifics dialed in",
+  "account_id": "bens-electric",
+  "version": "v1",
+  "source": "demo",
+  "extracted_at": "2026-03-04T18:09:27.904Z"
+}

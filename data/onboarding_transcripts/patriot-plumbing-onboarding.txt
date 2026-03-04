@@ -1,0 +1,23 @@
+Onboarding Call Transcript - Patriot Plumbing Co
+
+Clara Onboarding Rep: Hi Dave, let's finalize the setup for Patriot Plumbing. Let's nail down the emergency triggers. You mentioned burst pipes and sewer backups. Is that it?
+
+Dave: Also gas leaks. If anyone smells gas, that's an immediate emergency. And no hot water is an emergency if they have an infant or elderly person in the house, otherwise it can wait until morning.
+
+Clara Onboarding Rep: Okay, I'll add gas leaks and conditional hot water issues. For those emergencies, what's the routing number?
+
+Dave: Send it straight to my cell. 555-019-4455.
+
+Clara Onboarding Rep: Transfer to Dave at 555-019-4455. What if you don't answer?
+
+Dave: If I don't answer, tell them to immediately shut off their main water valve if it's a leak, and that Patriot Plumbing will call them back in 5 minutes.
+
+Clara Onboarding Rep: Excellent fallback protocol. Now, during business hours, you said your wife answers the phones but sometimes misses them.
+
+Dave: Yeah, so during the day, Monday to Saturday 7 to 6 Arizona time, just have the AI take a detailed message with their name, phone, address, and issue, and we'll call them back. We don't want transfers during the day anymore, just message taking so we can review them in batches.
+
+Clara Onboarding Rep: Understood, no business hour transfers, just lead collection. Anything else?
+
+Dave: We do not service outside of Maricopa County. Make sure the AI knows that.
+
+Clara Onboarding Rep: Added to constraints. We'll update v2 now.

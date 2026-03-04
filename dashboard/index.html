@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clara AI Pipeline — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo">
+          <span class="logo-icon">⚡</span>
+          <h1>Clara AI Pipeline</h1>
+        </div>
+        <span class="badge">Dashboard</span>
+      </div>
+      <div class="header-right">
+        <button class="btn btn-primary" id="runPipelineBtn" onclick="openPipelineRunner()">
+          <span>▶️</span> Run Demo Pipeline
+        </button>
+        <button class="btn btn-secondary" id="refreshBtn" onclick="loadData()">
+          <span>🔄</span> Refresh Configs
+        </button>
+        <span class="timestamp" id="lastUpdated">—</span>
+      </div>
+    </header>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar" id="statsBar">
+      <div class="stat-card">
+        <div class="stat-value" id="totalAccounts">0</div>
+        <div class="stat-label">Total Accounts</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value stat-v1" id="v1Count">0</div>
+        <div class="stat-label">v1 (Demo)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value stat-v2" id="v2Count">0</div>
+        <div class="stat-label">v2 (Onboarded)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value stat-changes" id="totalChanges">0</div>
+        <div class="stat-label">Total Changes Tracking</div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Account List -->
+      <aside class="sidebar" id="accountList">
+        <h2>Accounts</h2>
+        <div class="account-items" id="accountItems">
+          <div class="empty-state">No accounts processed yet.<br>Click "Run Demo Pipeline" to start.</div>
+        </div>
+      </aside>
+
+      <!-- Detail Panel -->
+      <main class="detail-panel" id="detailPanel">
+        <div class="empty-state" id="emptyDetail">
+          <div class="empty-icon">📋</div>
+          <h3>Select an account</h3>
+          <p>Choose an account from the sidebar or run the pipeline to process new transcripts.</p>
+        </div>
+
+        <!-- Account Detail View (hidden initially) -->
+        <div class="account-detail hidden" id="accountDetail">
+          <!-- Account Header -->
+          <div class="detail-header">
+            <h2 id="detailCompanyName">Company Name</h2>
+            <div class="version-badges" id="detailVersions"></div>
+          </div>
+
+          <!-- Tab Navigation -->
+          <div class="tabs">
+            <button class="tab active" data-tab="memo" onclick="switchTab('memo')">Account Memo</button>
+            <button class="tab" data-tab="prompt" onclick="switchTab('prompt')">Agent Prompt</button>
+            <button class="tab" data-tab="spec" onclick="switchTab('spec')">Agent Spec</button>
+            <button class="tab" data-tab="diff" onclick="switchTab('diff')">Diff Viewer</button>
+            <button class="tab" data-tab="changelog" onclick="switchTab('changelog')">Changelog</button>
+          </div>
+
+          <!-- Tab Content -->
+          <div class="tab-content" id="tabContent">
+            <!-- Memo Tab -->
+            <div class="tab-pane active" id="tab-memo">
+              <div class="version-toggle">
+                <button class="version-btn active" onclick="showVersion('memo', 'v1')">v1 (Demo)</button>
+                <button class="version-btn" onclick="showVersion('memo', 'v2')">v2 (Onboarding)</button>
+              </div>
+              <pre class="json-display" id="memoContent"></pre>
+            </div>
+
+            <!-- Prompt Tab -->
+            <div class="tab-pane" id="tab-prompt">
+              <div class="version-toggle">
+                <button class="version-btn active" onclick="showVersion('prompt', 'v1')">v1 (Demo)</button>
+                <button class="version-btn" onclick="showVersion('prompt', 'v2')">v2 (Onboarding)</button>
+              </div>
+              <pre class="prompt-display" id="promptContent"></pre>
+            </div>
+
+            <!-- Spec Tab -->
+            <div class="tab-pane" id="tab-spec">
+              <div class="version-toggle">
+                <button class="version-btn active" onclick="showVersion('spec', 'v1')">v1 (Demo)</button>
+                <button class="version-btn" onclick="showVersion('spec', 'v2')">v2 (Onboarding)</button>
+              </div>
+              <pre class="json-display" id="specContent"></pre>
+            </div>
+
+            <!-- Diff Tab -->
+            <div class="tab-pane" id="tab-diff">
+              <div class="diff-container" id="diffContent">
+                <div class="empty-state">Process both v1 and v2 to see the diff.</div>
+              </div>
+            </div>
+
+            <!-- Changelog Tab -->
+            <div class="tab-pane" id="tab-changelog">
+              <div class="changelog-content" id="changelogContent">
+                <div class="empty-state">No changelog available.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Pipeline Runner Modal -->
+  <div class="modal-overlay hidden" id="pipelineModal">
+    <div class="modal-content pipeline-runner">
+      <div class="modal-header">
+        <div class="modal-title">
+          <span class="logo-icon spinner hidden" id="pipelineSpinner">⚡</span>
+          <span class="logo-icon" id="pipelineIcon">🤖</span>
+          <h2>Automated Agent Provisioning Pipeline</h2>
+        </div>
+        <button class="close-btn" onclick="closePipelineRunner()">×</button>
+      </div>
+      <div class="pipeline-progress">
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="pipelineProgress"></div>
+        </div>
+        <div class="progress-status" id="pipelineStatus">Ready to process transcripts...</div>
+      </div>
+      <div class="terminal" id="pipelineTerminal">
+        <div class="terminal-line system">$ npm run pipeline:all</div>
+        <div class="terminal-line system">> clara-ai-pipeline@1.0.0 pipeline:all</div>
+        <div class="terminal-line system">> node scripts/batch_runner.js --pipeline all</div>
+        <div class="terminal-line">&nbsp;</div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closePipelineRunner()">Cancel</button>
+        <button class="btn btn-primary" id="startPipelineBtn" onclick="startPipelineSimulation()">Start Automation Engine</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

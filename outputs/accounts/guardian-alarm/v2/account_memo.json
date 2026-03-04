@@ -1,0 +1,66 @@
+{
+  "company_name": "Guardian Alarm Systems",
+  "business_hours": {
+    "days": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "start": "08:30",
+    "end": "17:30",
+    "timezone": "America/New_York"
+  },
+  "office_address": null,
+  "services_supported": [
+    "fire alarms",
+    "security alarms",
+    "access control systems"
+  ],
+  "emergency_definition": [
+    "fire alarm that won't stop going off",
+    "security system that's completely down",
+    "situation where the client feels their safety is compromised"
+  ],
+  "emergency_routing_rules": {
+    "contacts": [
+      {
+        "name": null,
+        "phone": "800-555-0000",
+        "role": null,
+        "priority": 1
+      }
+    ],
+    "fallback": null
+  },
+  "non_emergency_routing_rules": {
+    "action": "route during business hours only",
+    "details": null
+  },
+  "call_transfer_rules": {
+    "timeout_seconds": null,
+    "retries": null,
+    "failure_message": null
+  },
+  "integration_constraints": [
+    "custom CRM"
+  ],
+  "after_hours_flow_summary": null,
+  "office_hours_flow_summary": "General service",
+  "questions_or_unknowns": [
+    "non-emergency call handling",
+    "call transfer specifics",
+    "phone number for on-call tech",
+    "Business hours",
+    "Timezone",
+    "Services supported",
+    "Emergency definition",
+    "Contact name and role"
+  ],
+  "notes": "Limited information provided during onboarding call",
+  "account_id": "guardian-alarm",
+  "version": "v2",
+  "source": "onboarding",
+  "extracted_at": "2026-03-04T18:09:39.422Z"
+}

@@ -1,0 +1,35 @@
+Demo Call Transcript - Guardian Alarm Systems
+
+Clara Sales Rep: Hi, thanks for the call. Tell me about your company and what challenges you're facing.
+
+Rachel (General Manager): Hi, so we're Guardian Alarm Systems, based out of Atlanta, Georgia. We install and monitor fire alarms, security alarms, and access control systems. Mostly commercial clients, some residential.
+
+Clara Sales Rep: And what's the issue with your current phone setup?
+
+Rachel: Well we have a monitoring center that handles alarm activations, but all the other calls, like people wanting service, new installations, trouble with their system, those come to our office. After hours, we miss a lot of those calls. And some of them are urgent. Like if a client's alarm keeps going off and they can't disarm it, they need help right away.
+
+Clara Sales Rep: So you'd want to differentiate between alarm monitoring calls and general service calls?
+
+Rachel: Exactly. Our monitoring center handles the actual alarm events. But if someone calls our office number about a malfunctioning panel, false alarm issues, or they need an emergency technician, we need Clara to handle that.
+
+Clara Sales Rep: What constitutes an emergency for you?
+
+Rachel: A fire alarm that won't stop going off, a security system that's completely down, or any situation where the client feels their safety is compromised. Those need to go to our on-call tech immediately.
+
+Clara Sales Rep: And business hours?
+
+Rachel: Monday through Friday, 8:30 AM to 5:30 PM Eastern time.
+
+Clara Sales Rep: Any job management software?
+
+Rachel: We use a custom CRM. It's a bit dated but it works for us.
+
+Clara Sales Rep: Got it. Let me demo Clara for you...
+
+[Demo plays]
+
+Rachel: That's very professional sounding. Can it be configured to ask specifically whether it's an alarm event or a service request?
+
+Clara Sales Rep: Absolutely. We'll set that up during onboarding to match your exact workflow.
+
+Rachel: Great, I'm interested. Let's proceed.

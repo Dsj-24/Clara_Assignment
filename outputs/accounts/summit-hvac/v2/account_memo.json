@@ -1,0 +1,68 @@
+{
+  "company_name": "Summit HVAC Services",
+  "business_hours": {
+    "days": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "start": "07:30",
+    "end": "17:30",
+    "timezone": "America/Denver"
+  },
+  "office_address": null,
+  "services_supported": [
+    "heating",
+    "ventilation",
+    "air conditioning",
+    "installation",
+    "repair",
+    "maintenance"
+  ],
+  "emergency_definition": [
+    "heating or cooling emergency"
+  ],
+  "emergency_routing_rules": {
+    "contacts": [
+      {
+        "name": "on-call",
+        "phone": "555-012-9988",
+        "role": null,
+        "priority": 1
+      }
+    ],
+    "fallback": null
+  },
+  "non_emergency_routing_rules": {
+    "action": "take their info",
+    "details": null
+  },
+  "call_transfer_rules": {
+    "timeout_seconds": null,
+    "retries": null,
+    "failure_message": "Apologize and promise immediate callback"
+  },
+  "integration_constraints": [
+    "Housecall Pro for scheduling and dispatching"
+  ],
+  "after_hours_flow_summary": "route emergency calls to on-call tech, take messages for non-urgent calls",
+  "office_hours_flow_summary": "answer phone professionally, transfer to right person or take message",
+  "questions_or_unknowns": [
+    "on-call technician's phone number",
+    "specific details on non-emergency call handling",
+    "Business hours",
+    "Office address",
+    "Services supported",
+    "Emergency definition",
+    "Non-emergency routing rules",
+    "Call transfer rules",
+    "Integration constraints"
+  ],
+  "notes": "Limited information provided during onboarding call",
+  "account_id": "summit-hvac",
+  "version": "v2",
+  "source": "onboarding",
+  "extracted_at": "2026-03-04T18:09:42.125Z"
+}

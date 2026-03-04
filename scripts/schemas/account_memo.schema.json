@@ -1,0 +1,135 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Clara Account Memo",
+  "description": "Structured account configuration extracted from demo/onboarding transcripts",
+  "type": "object",
+  "required": ["account_id", "company_name", "version"],
+  "properties": {
+    "account_id": {
+      "type": "string",
+      "description": "Unique identifier for the account"
+    },
+    "company_name": {
+      "type": "string",
+      "description": "Name of the client company"
+    },
+    "version": {
+      "type": "string",
+      "enum": ["v1", "v2"],
+      "description": "v1 = demo-derived, v2 = onboarding-confirmed"
+    },
+    "source": {
+      "type": "string",
+      "enum": ["demo", "onboarding", "form"],
+      "description": "Where this data was extracted from"
+    },
+    "business_hours": {
+      "type": "object",
+      "properties": {
+        "days": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Days of operation, e.g. ['Monday', 'Friday']"
+        },
+        "start": {
+          "type": ["string", "null"],
+          "description": "Start time, e.g. '08:00'"
+        },
+        "end": {
+          "type": ["string", "null"],
+          "description": "End time, e.g. '17:00'"
+        },
+        "timezone": {
+          "type": ["string", "null"],
+          "description": "IANA timezone, e.g. 'America/New_York'"
+        }
+      }
+    },
+    "office_address": {
+      "type": ["string", "null"],
+      "description": "Physical office address if mentioned"
+    },
+    "services_supported": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "List of services the company offers"
+    },
+    "emergency_definition": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "What qualifies as an emergency call"
+    },
+    "emergency_routing_rules": {
+      "type": "object",
+      "properties": {
+        "contacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": ["string", "null"] },
+              "phone": { "type": ["string", "null"] },
+              "role": { "type": ["string", "null"] },
+              "priority": { "type": ["integer", "null"] }
+            }
+          },
+          "description": "Ordered list of contacts for emergency routing"
+        },
+        "fallback": {
+          "type": ["string", "null"],
+          "description": "What to do if all contacts fail"
+        }
+      }
+    },
+    "non_emergency_routing_rules": {
+      "type": ["object", "null"],
+      "properties": {
+        "action": { "type": ["string", "null"] },
+        "details": { "type": ["string", "null"] }
+      }
+    },
+    "call_transfer_rules": {
+      "type": "object",
+      "properties": {
+        "timeout_seconds": {
+          "type": ["integer", "null"],
+          "description": "How long to wait before considering transfer failed"
+        },
+        "retries": {
+          "type": ["integer", "null"],
+          "description": "Number of retry attempts"
+        },
+        "failure_message": {
+          "type": ["string", "null"],
+          "description": "What to say to caller if transfer fails"
+        }
+      }
+    },
+    "integration_constraints": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "e.g. 'Never create sprinkler jobs in ServiceTrade'"
+    },
+    "after_hours_flow_summary": {
+      "type": ["string", "null"],
+      "description": "Summary of after-hours call handling"
+    },
+    "office_hours_flow_summary": {
+      "type": ["string", "null"],
+      "description": "Summary of business-hours call handling"
+    },
+    "questions_or_unknowns": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Fields or details that are genuinely missing from the transcript"
+    },
+    "notes": {
+      "type": ["string", "null"],
+      "description": "Additional context or observations"
+    },
+    "extracted_at": {
+      "type": "string",
+      "description": "ISO 8601 timestamp of extraction"
+    }
+  }
+}

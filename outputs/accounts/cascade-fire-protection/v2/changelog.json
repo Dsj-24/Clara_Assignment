@@ -1,0 +1,104 @@
+{
+  "account_id": "cascade-fire-protection",
+  "company_name": "Cascade Fire Protection",
+  "version_from": "v1",
+  "version_to": "v2",
+  "timestamp": "2026-03-04T18:09:38.104Z",
+  "total_changes": 8,
+  "changes": [
+    {
+      "field": "emergency_definition",
+      "action": "UPDATED",
+      "source": "onboarding",
+      "old_value": [
+        "sprinkler leaks",
+        "system malfunctions",
+        "fire alarm activation"
+      ],
+      "new_value": [
+        "sprinkler leaks",
+        "fire alarm activations"
+      ]
+    },
+    {
+      "field": "emergency_routing_rules",
+      "action": "UPDATED",
+      "source": "onboarding",
+      "old_value": {
+        "contacts": [
+          {
+            "name": "on-call dispatcher",
+            "phone": null,
+            "role": "dispatcher",
+            "priority": 1
+          }
+        ],
+        "fallback": null
+      },
+      "new_value": {
+        "contacts": [],
+        "fallback": "888-555-0124"
+      }
+    },
+    {
+      "field": "non_emergency_routing_rules",
+      "action": "UPDATED",
+      "source": "onboarding",
+      "old_value": {
+        "action": "wait until the next day",
+        "details": null
+      },
+      "new_value": {
+        "action": "transfer to office manager",
+        "details": "transfer to Jessica at 555-019-2041 during business hours, take message after hours"
+      }
+    },
+    {
+      "field": "call_transfer_rules",
+      "action": "ADDED",
+      "source": "onboarding",
+      "old_value": {
+        "timeout_seconds": null,
+        "retries": null,
+        "failure_message": null
+      },
+      "new_value": {
+        "timeout_seconds": null,
+        "retries": null,
+        "failure_message": "We are paging the on-call technician right now"
+      }
+    },
+    {
+      "field": "integration_constraints",
+      "action": "UPDATED",
+      "source": "onboarding",
+      "old_value": [
+        "ServiceTrade for job tracking and dispatching"
+      ],
+      "new_value": [
+        "require property address for non-emergency messages in ServiceTrade"
+      ]
+    },
+    {
+      "field": "after_hours_flow_summary",
+      "action": "UPDATED",
+      "source": "onboarding",
+      "old_value": "transfer emergency calls directly to on-call dispatcher",
+      "new_value": "take message and require property address"
+    },
+    {
+      "field": "office_hours_flow_summary",
+      "action": "ADDED",
+      "source": "onboarding",
+      "old_value": null,
+      "new_value": "transfer to Jessica at 555-019-2041"
+    },
+    {
+      "field": "notes",
+      "action": "UPDATED",
+      "source": "onboarding",
+      "old_value": "current answering service is not meeting their needs",
+      "new_value": "Clara will directly transfer emergency calls to the after-hours dispatch line"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+Onboarding Call Transcript - Ben's Electric
+
+Clara Onboarding Rep: Welcome to your onboarding session! Let's dial in the details for Ben's Electric. First, confirming your business hours are Monday through Friday, 8 AM to 5 PM Central?
+
+Ben (Owner): Actually, we just changed hour hours for the summer. We're now doing 7 AM to 4 PM Central, Monday through Friday.
+
+Clara Onboarding Rep: Got it, I'll update that from 7 AM to 4 PM. Now for emergencies, we discussed sparking wires, burning smells, and power outages. Are there any other emergency triggers?
+
+Ben: Yeah, add 'flooded panel' to that list. We've had a lot of rain lately.
+
+Clara Onboarding Rep: Added. And for the on-call emergency routing, what number should those calls go to?
+
+Ben: Route them to our dispatcher cell phone. The number is 555-019-8822. Name is Dave.
+
+Clara Onboarding Rep: Okay, emergency calls go to Dave at 555-019-8822. What if Dave doesn't pick up or the transfer fails?
+
+Ben: If it fails, text him and tell the customer we're dispatching someone regardless and they'll be there within 90 minutes.
+
+Clara Onboarding Rep: Perfect. For non-emergencies after hours, what's the standard procedure?
+
+Ben: Just take their name, number, and what they need done. Tell them the office will call them back by 9 AM the next morning to schedule. No exceptions.
+
+Clara Onboarding Rep: Understood. Are there any jobs you absolutely do NOT do that we should know about?
+
+Ben: We don't do any appliance repair. If someone calls about a broken fridge or washer, tell them we don't handle appliances and they need an appliance repairman.
+
+Clara Onboarding Rep: Excellent, I'll add that to the constraints. We'll get these updates merged into your agent configuration now.

@@ -1,0 +1,81 @@
+{
+  "account_id": "guardian-alarm",
+  "company_name": "Guardian Alarm Systems",
+  "version_from": "v1",
+  "version_to": "v2",
+  "timestamp": "2026-03-04T18:09:39.424Z",
+  "total_changes": 5,
+  "changes": [
+    {
+      "field": "emergency_routing_rules",
+      "action": "UPDATED",
+      "source": "onboarding",
+      "old_value": {
+        "contacts": [
+          {
+            "name": "on-call tech",
+            "phone": null,
+            "role": "emergency technician",
+            "priority": 1
+          }
+        ],
+        "fallback": null
+      },
+      "new_value": {
+        "contacts": [
+          {
+            "name": null,
+            "phone": "800-555-0000",
+            "role": null,
+            "priority": 1
+          }
+        ],
+        "fallback": null
+      }
+    },
+    {
+      "field": "non_emergency_routing_rules",
+      "action": "ADDED",
+      "source": "onboarding",
+      "old_value": {
+        "action": null,
+        "details": null
+      },
+      "new_value": {
+        "action": "route during business hours only",
+        "details": null
+      }
+    },
+    {
+      "field": "office_hours_flow_summary",
+      "action": "ADDED",
+      "source": "onboarding",
+      "old_value": null,
+      "new_value": "General service"
+    },
+    {
+      "field": "questions_or_unknowns",
+      "action": "UPDATED",
+      "source": "onboarding",
+      "old_value": [
+        "non-emergency call handling",
+        "call transfer specifics",
+        "phone number for on-call tech"
+      ],
+      "new_value": [
+        "Business hours",
+        "Timezone",
+        "Services supported",
+        "Emergency definition",
+        "Contact name and role"
+      ]
+    },
+    {
+      "field": "notes",
+      "action": "UPDATED",
+      "source": "onboarding",
+      "old_value": "Client uses a custom CRM, wants to differentiate between alarm monitoring calls and general service calls",
+      "new_value": "Limited information provided during onboarding call"
+    }
+  ]
+}

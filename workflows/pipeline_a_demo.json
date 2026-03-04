@@ -1,0 +1,191 @@
+{
+  "name": "Pipeline A - Demo Call to Agent v1",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "a1b2c3d4-0001-4000-8000-000000000001",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "path": "/home/node/data/demo_transcripts",
+        "recursive": false
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000002",
+      "name": "List Demo Transcripts",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [460, 300],
+      "notes": "Reads all transcript files from the demo_transcripts directory"
+    },
+    {
+      "parameters": {
+        "command": "ls -1 /home/node/data/demo_transcripts/*.txt /home/node/data/demo_transcripts/*.json 2>/dev/null || echo 'NO_FILES'"
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000003",
+      "name": "Find Transcript Files",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [460, 300],
+      "notes": "Lists all transcript files (.txt, .json) in the demo directory"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "stdout",
+        "separator": "\n"
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000004",
+      "name": "Split Into Files",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [680, 300],
+      "notes": "Splits the file list so each file is processed individually"
+    },
+    {
+      "parameters": {
+        "command": "cat \"{{ $json.stdout }}\""
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000005",
+      "name": "Read Transcript",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [900, 300],
+      "notes": "Reads the raw transcript file content"
+    },
+    {
+      "parameters": {
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "method": "POST",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyContentType": "json",
+        "jsonBody": "{\n  \"model\": \"llama-3.3-70b-versatile\",\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"You are a data extraction specialist for Clara Answers, an AI voice agent platform for service trade businesses. Extract structured account configuration data from a DEMO CALL transcript. ONLY extract information EXPLICITLY stated. If a field is not mentioned, set it to null or []. NEVER invent or hallucinate information. Output ONLY valid JSON with fields: company_name, business_hours (days/start/end/timezone), office_address, services_supported, emergency_definition, emergency_routing_rules (contacts/fallback), non_emergency_routing_rules, call_transfer_rules (timeout_seconds/retries/failure_message), integration_constraints, after_hours_flow_summary, office_hours_flow_summary, questions_or_unknowns, notes.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"Here is the demo call transcript:\\n\\n{{ $json.stdout }}\"\n    }\n  ],\n  \"temperature\": 0.1,\n  \"max_tokens\": 4096,\n  \"response_format\": { \"type\": \"json_object\" }\n}",
+        "options": {}
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000006",
+      "name": "LLM Extract (Groq)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [1120, 300],
+      "notes": "Calls Groq free-tier API with Llama 3.3 70B to extract structured data from the transcript. Uses anti-hallucination system prompt.",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "groq-api-key",
+          "name": "Groq API Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse the LLM extraction response\nconst response = $input.first().json;\nconst content = response.choices[0].message.content;\nconst extracted = JSON.parse(content);\n\n// Generate account ID from company name\nconst accountId = (extracted.company_name || 'unknown')\n  .toLowerCase()\n  .replace(/[^a-z0-9]+/g, '-')\n  .replace(/^-|-$/g, '');\n\n// Add metadata\nextracted.account_id = accountId;\nextracted.version = 'v1';\nextracted.source = 'demo';\nextracted.extracted_at = new Date().toISOString();\n\nreturn [{ json: extracted }];"
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000007",
+      "name": "Parse & Structure Memo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1340, 300],
+      "notes": "Parses the LLM JSON response, assigns account_id, adds version and metadata"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Generate the Retell agent system prompt from structured memo\nconst memo = $input.first().json;\nconst companyName = memo.company_name || 'the company';\nconst timezone = memo.business_hours?.timezone || 'the local timezone';\nconst days = memo.business_hours?.days?.join(', ') || 'Monday through Friday';\nconst start = memo.business_hours?.start || '8:00 AM';\nconst end = memo.business_hours?.end || '5:00 PM';\nconst services = memo.services_supported?.join(', ') || 'general services';\n\nconst emergencyTriggers = memo.emergency_definition?.length > 0\n  ? memo.emergency_definition.map(e => `  - ${e}`).join('\\n')\n  : '  - Any situation the caller describes as urgent or dangerous';\n\nconst emergencyContacts = memo.emergency_routing_rules?.contacts?.length > 0\n  ? memo.emergency_routing_rules.contacts.map(c => `  - ${c.name || 'Contact'}: ${c.phone || 'on file'}`).join('\\n')\n  : '  - On-call technician (number on file)';\n\nconst transferFailMsg = memo.call_transfer_rules?.failure_message || \"I'm sorry, I wasn't able to connect you right now. Let me take your information and make sure someone gets back to you as soon as possible.\";\n\nconst prompt = `You are Clara, a professional and friendly AI phone assistant for ${companyName}.\n\nCOMPANY: ${companyName}\nSERVICES: ${services}\nHOURS: ${days}, ${start} to ${end} (${timezone})\n\nDURING BUSINESS HOURS:\n1. Greet: \"Thank you for calling ${companyName}, this is Clara. How can I help you today?\"\n2. Understand the caller's purpose\n3. Collect: Full name, callback number, brief description\n4. Route or transfer to appropriate contact\n5. If transfer fails: \"${transferFailMsg}\"\n6. Ask: \"Is there anything else I can help you with?\"\n7. Close politely\n\nAFTER HOURS:\n1. Greet: \"Thank you for calling ${companyName}. Our office is currently closed. Hours are ${days}, ${start} to ${end}.\"\n2. Ask purpose and determine if emergency\n3. Emergency triggers:\\n${emergencyTriggers}\n4. IF EMERGENCY: Collect name, number, address immediately. Transfer to:\\n${emergencyContacts}\n5. If transfer fails: Apologize and assure immediate follow-up\n6. IF NOT EMERGENCY: Collect details, confirm follow-up next business day\n7. Ask: \"Is there anything else?\"\n8. Close politely\n\nRULES:\n- Be professional, calm, empathetic\n- Never mention internal systems or function calls\n- Never over-ask — only collect what's needed for routing\n- Always confirm information before ending`;\n\n// Build agent spec\nconst spec = {\n  agent_name: `Clara - ${companyName}`,\n  voice_style: 'professional, calm, empathetic',\n  system_prompt: prompt,\n  key_variables: {\n    timezone: memo.business_hours?.timezone || null,\n    business_hours: `${days} ${start}-${end}`,\n    address: memo.office_address || null,\n    emergency_routing: memo.emergency_routing_rules?.contacts?.map(c => c.name).join(' → ') || null\n  },\n  tool_invocations: ['transfer_call', 'end_call', 'create_ticket'],\n  call_transfer_protocol: {\n    enabled: true,\n    targets: (memo.emergency_routing_rules?.contacts || []).map(c => ({\n      name: c.name, phone: c.phone, condition: `Emergency - ${c.role || 'on-call'}`\n    })),\n    timeout_seconds: memo.call_transfer_rules?.timeout_seconds || 30\n  },\n  fallback_protocol: {\n    message: transferFailMsg,\n    action: 'collect_info_and_assure_callback'\n  },\n  version: 'v1',\n  account_id: memo.account_id,\n  generated_at: new Date().toISOString()\n};\n\nreturn [{ json: { memo, spec } }];"
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000008",
+      "name": "Generate Agent Spec",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1560, 300],
+      "notes": "Generates the complete Retell agent spec with system prompt from the structured memo"
+    },
+    {
+      "parameters": {
+        "command": "mkdir -p /home/node/outputs/accounts/{{ $json.memo.account_id }}/v1 && echo '{{ JSON.stringify($json.memo) }}' > /home/node/outputs/accounts/{{ $json.memo.account_id }}/v1/account_memo.json && echo '{{ JSON.stringify($json.spec) }}' > /home/node/outputs/accounts/{{ $json.memo.account_id }}/v1/agent_spec.json && echo 'Saved v1 for {{ $json.memo.account_id }}'"
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000009",
+      "name": "Save v1 Artifacts",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [1780, 300],
+      "notes": "Saves the account memo and agent spec JSON files to the outputs directory"
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\nconst accountId = data.memo?.account_id || 'unknown';\nconst companyName = data.memo?.company_name || accountId;\n\nreturn [{\n  json: {\n    status: 'success',\n    account_id: accountId,\n    company_name: companyName,\n    version: 'v1',\n    unknowns: data.memo?.questions_or_unknowns?.length || 0,\n    message: `Pipeline A complete: ${companyName} (${accountId}) → v1 created`\n  }\n}];"
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000010",
+      "name": "Log Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2000, 300],
+      "notes": "Logs the pipeline result with account details and status"
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [{ "node": "Find Transcript Files", "type": "main", "index": 0 }]
+      ]
+    },
+    "Find Transcript Files": {
+      "main": [
+        [{ "node": "Split Into Files", "type": "main", "index": 0 }]
+      ]
+    },
+    "Split Into Files": {
+      "main": [
+        [{ "node": "Read Transcript", "type": "main", "index": 0 }]
+      ]
+    },
+    "Read Transcript": {
+      "main": [
+        [{ "node": "LLM Extract (Groq)", "type": "main", "index": 0 }]
+      ]
+    },
+    "LLM Extract (Groq)": {
+      "main": [
+        [{ "node": "Parse & Structure Memo", "type": "main", "index": 0 }]
+      ]
+    },
+    "Parse & Structure Memo": {
+      "main": [
+        [{ "node": "Generate Agent Spec", "type": "main", "index": 0 }]
+      ]
+    },
+    "Generate Agent Spec": {
+      "main": [
+        [{ "node": "Save v1 Artifacts", "type": "main", "index": 0 }]
+      ]
+    },
+    "Save v1 Artifacts": {
+      "main": [
+        [{ "node": "Log Result", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [
+    { "name": "clara-ai" },
+    { "name": "pipeline-a" },
+    { "name": "demo" }
+  ],
+  "meta": {
+    "instanceId": "clara-ai-pipeline",
+    "templateCredsSetupCompleted": false
+  }
+}

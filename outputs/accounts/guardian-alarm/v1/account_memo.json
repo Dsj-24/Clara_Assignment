@@ -1,0 +1,61 @@
+{
+  "company_name": "Guardian Alarm Systems",
+  "business_hours": {
+    "days": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "start": "08:30",
+    "end": "17:30",
+    "timezone": "America/New_York"
+  },
+  "office_address": null,
+  "services_supported": [
+    "fire alarms",
+    "security alarms",
+    "access control systems"
+  ],
+  "emergency_definition": [
+    "fire alarm that won't stop going off",
+    "security system that's completely down",
+    "situation where the client feels their safety is compromised"
+  ],
+  "emergency_routing_rules": {
+    "contacts": [
+      {
+        "name": "on-call tech",
+        "phone": null,
+        "role": "emergency technician",
+        "priority": 1
+      }
+    ],
+    "fallback": null
+  },
+  "non_emergency_routing_rules": {
+    "action": null,
+    "details": null
+  },
+  "call_transfer_rules": {
+    "timeout_seconds": null,
+    "retries": null,
+    "failure_message": null
+  },
+  "integration_constraints": [
+    "custom CRM"
+  ],
+  "after_hours_flow_summary": null,
+  "office_hours_flow_summary": null,
+  "questions_or_unknowns": [
+    "non-emergency call handling",
+    "call transfer specifics",
+    "phone number for on-call tech"
+  ],
+  "notes": "Client uses a custom CRM, wants to differentiate between alarm monitoring calls and general service calls",
+  "account_id": "guardian-alarm",
+  "version": "v1",
+  "source": "demo",
+  "extracted_at": "2026-03-04T18:09:31.239Z"
+}

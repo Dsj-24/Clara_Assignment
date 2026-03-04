@@ -1,0 +1,75 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Retell Agent Spec",
+  "description": "Configuration spec for a Retell AI voice agent",
+  "type": "object",
+  "required": ["agent_name", "system_prompt", "version"],
+  "properties": {
+    "agent_name": {
+      "type": "string",
+      "description": "Name of the agent, e.g. 'Clara - ABC Fire Protection'"
+    },
+    "voice_style": {
+      "type": "string",
+      "description": "Voice personality, e.g. 'professional, calm, empathetic'"
+    },
+    "system_prompt": {
+      "type": "string",
+      "description": "The full generated system prompt for the agent"
+    },
+    "key_variables": {
+      "type": "object",
+      "properties": {
+        "timezone": { "type": ["string", "null"] },
+        "business_hours": { "type": ["string", "null"] },
+        "address": { "type": ["string", "null"] },
+        "emergency_routing": { "type": ["string", "null"] }
+      }
+    },
+    "tool_invocations": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Internal tools the agent can invoke (never mentioned to caller)"
+    },
+    "call_transfer_protocol": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": ["string", "null"] },
+              "phone": { "type": ["string", "null"] },
+              "condition": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "timeout_seconds": { "type": ["integer", "null"] }
+      }
+    },
+    "fallback_protocol": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": ["string", "null"],
+          "description": "What to say if transfer fails"
+        },
+        "action": {
+          "type": ["string", "null"],
+          "description": "What to do after failure, e.g. 'collect_info_and_assure_callback'"
+        }
+      }
+    },
+    "version": {
+      "type": "string",
+      "enum": ["v1", "v2"],
+      "description": "v1 = demo-derived, v2 = onboarding-confirmed"
+    },
+    "generated_at": {
+      "type": "string",
+      "description": "ISO 8601 timestamp"
+    }
+  }
+}

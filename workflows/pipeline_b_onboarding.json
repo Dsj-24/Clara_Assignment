@@ -1,0 +1,189 @@
+{
+  "name": "Pipeline B - Onboarding to Agent v2",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b1b2c3d4-0001-4000-8000-000000000001",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "command": "ls -1 /home/node/data/onboarding_transcripts/*.txt /home/node/data/onboarding_transcripts/*.json 2>/dev/null || echo 'NO_FILES'"
+      },
+      "id": "b1b2c3d4-0001-4000-8000-000000000002",
+      "name": "Find Onboarding Files",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [460, 300],
+      "notes": "Lists all onboarding transcript files"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "stdout",
+        "separator": "\n"
+      },
+      "id": "b1b2c3d4-0001-4000-8000-000000000003",
+      "name": "Split Into Files",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "command": "cat \"{{ $json.stdout }}\""
+      },
+      "id": "b1b2c3d4-0001-4000-8000-000000000004",
+      "name": "Read Transcript",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [900, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Derive account ID from filename to find matching v1\nconst filepath = $('Split Into Files').first().json.stdout;\nconst filename = filepath.split('/').pop().replace(/\\.[^.]+$/, '');\nconst accountId = filename\n  .toLowerCase()\n  .replace(/^(demo|onboarding|case)[_\\s-]*/i, '')\n  .replace(/[_\\s-]*(demo|onboarding|call|recording|transcript)[_\\s-]*/gi, '')\n  .replace(/[^a-z0-9]+/g, '-')\n  .replace(/^-|-$/g, '') || filename.toLowerCase().replace(/[^a-z0-9]+/g, '-');\n\nconst transcript = $input.first().json.stdout;\n\nreturn [{ json: { accountId, transcript, filename } }];"
+      },
+      "id": "b1b2c3d4-0001-4000-8000-000000000005",
+      "name": "Extract Account ID",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1120, 300],
+      "notes": "Derives account_id from filename to link with existing v1 data"
+    },
+    {
+      "parameters": {
+        "command": "cat /home/node/outputs/accounts/{{ $json.accountId }}/v1/account_memo.json 2>/dev/null || echo 'NOT_FOUND'"
+      },
+      "id": "b1b2c3d4-0001-4000-8000-000000000006",
+      "name": "Load v1 Memo",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [1340, 300],
+      "notes": "Loads existing v1 account memo for comparison and merging"
+    },
+    {
+      "parameters": {
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "method": "POST",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyContentType": "json",
+        "jsonBody": "{\n  \"model\": \"llama-3.3-70b-versatile\",\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"You are a data extraction specialist for Clara Answers. Extract structured account configuration data from an ONBOARDING CALL transcript. ONLY extract EXPLICITLY stated information — onboarding contains CONFIRMED operational details. Be precise with business hours, phone numbers, emergency triggers, and constraints. If a field is not mentioned, set to null or []. Output ONLY valid JSON with fields: company_name, business_hours (days/start/end/timezone), office_address, services_supported, emergency_definition, emergency_routing_rules (contacts/fallback), non_emergency_routing_rules, call_transfer_rules (timeout_seconds/retries/failure_message), integration_constraints, after_hours_flow_summary, office_hours_flow_summary, questions_or_unknowns, notes.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"Here is the onboarding call transcript:\\n\\n{{ $('Extract Account ID').first().json.transcript }}\"\n    }\n  ],\n  \"temperature\": 0.1,\n  \"max_tokens\": 4096,\n  \"response_format\": { \"type\": \"json_object\" }\n}",
+        "options": {}
+      },
+      "id": "b1b2c3d4-0001-4000-8000-000000000007",
+      "name": "LLM Extract Onboarding",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [1560, 300],
+      "notes": "Extracts structured onboarding data via Groq LLM",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "groq-api-key",
+          "name": "Groq API Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Merge v1 + onboarding extraction into v2\nconst v1Raw = $('Load v1 Memo').first().json.stdout;\nconst onboardingResponse = $input.first().json;\nconst accountId = $('Extract Account ID').first().json.accountId;\n\nconst onboardingContent = onboardingResponse.choices[0].message.content;\nconst onboardingData = JSON.parse(onboardingContent);\n\nlet v1Memo = null;\ntry {\n  if (v1Raw !== 'NOT_FOUND') v1Memo = JSON.parse(v1Raw);\n} catch (e) { /* no v1 */ }\n\n// Diff and merge\nconst changes = [];\nlet merged;\n\nif (v1Memo) {\n  merged = JSON.parse(JSON.stringify(v1Memo)); // clone v1\n  const fields = ['company_name', 'business_hours', 'office_address', 'services_supported',\n    'emergency_definition', 'emergency_routing_rules', 'non_emergency_routing_rules',\n    'call_transfer_rules', 'integration_constraints', 'after_hours_flow_summary',\n    'office_hours_flow_summary', 'questions_or_unknowns', 'notes'];\n\n  for (const field of fields) {\n    const oldVal = v1Memo[field];\n    const newVal = onboardingData[field];\n    if (newVal === undefined || newVal === null) continue;\n    if (Array.isArray(newVal) && newVal.length === 0) continue;\n    if (typeof newVal === 'object' && !Array.isArray(newVal) && Object.values(newVal).every(v => v === null)) continue;\n    if (JSON.stringify(oldVal) === JSON.stringify(newVal)) continue;\n\n    changes.push({\n      field, action: (oldVal === null || oldVal === undefined) ? 'ADDED' : 'UPDATED',\n      old_value: oldVal, new_value: newVal, source: 'onboarding'\n    });\n    merged[field] = newVal;\n  }\n} else {\n  merged = onboardingData;\n}\n\nmerged.account_id = accountId;\nmerged.version = 'v2';\nmerged.source = 'onboarding';\nmerged.extracted_at = new Date().toISOString();\n\n// Generate changelog\nconst changelog = {\n  account_id: accountId,\n  company_name: merged.company_name,\n  version_from: 'v1', version_to: 'v2',\n  timestamp: new Date().toISOString(),\n  total_changes: changes.length,\n  changes\n};\n\nreturn [{ json: { memo: merged, changes, changelog, accountId } }];"
+      },
+      "id": "b1b2c3d4-0001-4000-8000-000000000008",
+      "name": "Diff & Merge v1→v2",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1780, 300],
+      "notes": "Merges onboarding data into v1, generates structured diff and changelog. Onboarding overrides demo for explicitly stated fields."
+    },
+    {
+      "parameters": {
+        "jsCode": "// Regenerate agent spec with v2 data (same logic as Pipeline A)\nconst memo = $input.first().json.memo;\nconst companyName = memo.company_name || 'the company';\nconst timezone = memo.business_hours?.timezone || 'the local timezone';\nconst days = memo.business_hours?.days?.join(', ') || 'Monday through Friday';\nconst start = memo.business_hours?.start || '8:00 AM';\nconst end = memo.business_hours?.end || '5:00 PM';\nconst services = memo.services_supported?.join(', ') || 'general services';\nconst emergencyTriggers = memo.emergency_definition?.length > 0\n  ? memo.emergency_definition.map(e => `  - ${e}`).join('\\n')\n  : '  - Any urgent situation';\nconst emergencyContacts = memo.emergency_routing_rules?.contacts?.length > 0\n  ? memo.emergency_routing_rules.contacts.map(c => `  - ${c.name || 'Contact'}: ${c.phone || 'on file'}`).join('\\n')\n  : '  - On-call technician';\nconst transferFailMsg = memo.call_transfer_rules?.failure_message || \"I wasn't able to connect you. Let me take your info for a callback.\";\n\nconst prompt = `You are Clara, a professional AI phone assistant for ${companyName}.\\n\\nCOMPANY: ${companyName}\\nSERVICES: ${services}\\nHOURS: ${days}, ${start} to ${end} (${timezone})\\n\\nDURING BUSINESS HOURS:\\n1. Greet: \\\"Thank you for calling ${companyName}, this is Clara.\\\"\\n2. Understand purpose\\n3. Collect: name, callback number\\n4. Transfer to appropriate contact\\n5. If transfer fails: \\\"${transferFailMsg}\\\"\\n6. \\\"Anything else I can help with?\\\"\\n7. Close\\n\\nAFTER HOURS:\\n1. \\\"Our office is currently closed. Hours are ${days}, ${start} to ${end}.\\\"\\n2. Determine if emergency\\n3. Emergency triggers:\\n${emergencyTriggers}\\n4. IF EMERGENCY: Collect name/number/address → Transfer to:\\n${emergencyContacts}\\n5. If transfer fails: Assure immediate follow-up\\n6. IF NOT EMERGENCY: Collect details, confirm next-day follow-up\\n7. Close\\n\\nRULES: Be professional, never mention internal systems, only collect what's needed.`;\n\nconst spec = {\n  agent_name: `Clara - ${companyName}`,\n  voice_style: 'professional, calm, empathetic',\n  system_prompt: prompt,\n  key_variables: { timezone: memo.business_hours?.timezone || null, business_hours: `${days} ${start}-${end}`, address: memo.office_address || null },\n  tool_invocations: ['transfer_call', 'end_call', 'create_ticket'],\n  call_transfer_protocol: { enabled: true, targets: (memo.emergency_routing_rules?.contacts || []).map(c => ({ name: c.name, phone: c.phone })), timeout_seconds: memo.call_transfer_rules?.timeout_seconds || 30 },\n  fallback_protocol: { message: transferFailMsg, action: 'collect_info_and_assure_callback' },\n  version: 'v2', account_id: memo.account_id, generated_at: new Date().toISOString()\n};\n\nconst prev = $input.first().json;\nreturn [{ json: { ...prev, spec } }];"
+      },
+      "id": "b1b2c3d4-0001-4000-8000-000000000009",
+      "name": "Generate v2 Agent Spec",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2000, 300],
+      "notes": "Regenerates the Retell agent spec using v2 merged data"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Save v2 outputs: memo, spec, changelog.json, changelog.md\nconst { memo, spec, changelog, accountId } = $input.first().json;\nconst fs = require('fs');\nconst dir = `/home/node/outputs/accounts/${accountId}/v2`;\n\n// Create directory\nfs.mkdirSync(dir, { recursive: true });\n\n// Save memo\nfs.writeFileSync(`${dir}/account_memo.json`, JSON.stringify(memo, null, 2));\n\n// Save spec\nfs.writeFileSync(`${dir}/agent_spec.json`, JSON.stringify(spec, null, 2));\n\n// Save changelog JSON\nfs.writeFileSync(`${dir}/changelog.json`, JSON.stringify(changelog, null, 2));\n\n// Generate and save changelog markdown\nconst mdLines = [\n  `# Changelog: ${memo.company_name || accountId}`,\n  `**Account ID:** ${accountId}`,\n  `**Updated:** ${new Date().toISOString()}`,\n  `**Version:** v1 → v2`,\n  '', '---', '',\n  `## Summary`, `- **Total changes:** ${changelog.total_changes}`, ''\n];\n\nfor (const change of changelog.changes) {\n  const label = change.field.replace(/_/g, ' ').replace(/\\b\\w/g, l => l.toUpperCase());\n  const icon = change.action === 'ADDED' ? '🆕' : '✏️';\n  mdLines.push(`### ${icon} ${label}`);\n  mdLines.push(`- **Action:** ${change.action}`);\n  if (change.old_value) { mdLines.push(`- **Previous:** \\`${JSON.stringify(change.old_value)}\\``); }\n  mdLines.push(`- **New:** \\`${JSON.stringify(change.new_value)}\\``);\n  mdLines.push('');\n}\n\nfs.writeFileSync(`${dir}/changelog.md`, mdLines.join('\\n'));\n\nreturn [{ json: { status: 'success', accountId, company: memo.company_name, changes: changelog.total_changes } }];"
+      },
+      "id": "b1b2c3d4-0001-4000-8000-000000000010",
+      "name": "Save v2 Artifacts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2220, 300],
+      "notes": "Saves v2 memo, agent spec, changelog.json, and changelog.md to outputs directory"
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\nreturn [{ json: { message: `Pipeline B complete: ${data.company} (${data.accountId}) → v2 created with ${data.changes} changes` } }];"
+      },
+      "id": "b1b2c3d4-0001-4000-8000-000000000011",
+      "name": "Log Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2440, 300]
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [[{ "node": "Find Onboarding Files", "type": "main", "index": 0 }]]
+    },
+    "Find Onboarding Files": {
+      "main": [[{ "node": "Split Into Files", "type": "main", "index": 0 }]]
+    },
+    "Split Into Files": {
+      "main": [[{ "node": "Read Transcript", "type": "main", "index": 0 }]]
+    },
+    "Read Transcript": {
+      "main": [[{ "node": "Extract Account ID", "type": "main", "index": 0 }]]
+    },
+    "Extract Account ID": {
+      "main": [[
+        { "node": "Load v1 Memo", "type": "main", "index": 0 },
+        { "node": "LLM Extract Onboarding", "type": "main", "index": 0 }
+      ]]
+    },
+    "Load v1 Memo": {
+      "main": [[{ "node": "Diff & Merge v1→v2", "type": "main", "index": 0 }]]
+    },
+    "LLM Extract Onboarding": {
+      "main": [[{ "node": "Diff & Merge v1→v2", "type": "main", "index": 0 }]]
+    },
+    "Diff & Merge v1→v2": {
+      "main": [[{ "node": "Generate v2 Agent Spec", "type": "main", "index": 0 }]]
+    },
+    "Generate v2 Agent Spec": {
+      "main": [[{ "node": "Save v2 Artifacts", "type": "main", "index": 0 }]]
+    },
+    "Save v2 Artifacts": {
+      "main": [[{ "node": "Log Result", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    { "name": "clara-ai" },
+    { "name": "pipeline-b" },
+    { "name": "onboarding" }
+  ],
+  "meta": {
+    "instanceId": "clara-ai-pipeline"
+  }
+}

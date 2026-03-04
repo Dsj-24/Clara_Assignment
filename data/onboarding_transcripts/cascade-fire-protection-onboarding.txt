@@ -1,0 +1,23 @@
+Onboarding Call Transcript - Cascade Fire Protection
+
+Clara Onboarding Rep: Hello, let's get Cascade Fire Protection configured. Let's start with your emergency routing. You mentioned sprinkler leaks and fire alarm activations are emergencies. Where should we transfer those calls?
+
+Mike (Operations Manger): Those need to go to our after-hours dispatch line. The number is 888-555-0124. The answering service used to handle it, but now Clara will just transfer directly to that line.
+
+Clara Onboarding Rep: Perfect, 888-555-0124 for emergencies. What is the protocol if that transfer fails?
+
+Mike: Just explicitly tell the caller "We are paging the on-call technician right now" and take their address.
+
+Clara Onboarding Rep: Done. What about your exact business hours?
+
+Mike: Monday through Friday, 7 AM to 4 PM Pacific time.
+
+Clara Onboarding Rep: And for non-urgent calls during business hours, do you want Clara to handle scheduling or just take messages?
+
+Mike: During business hours, I actually just want Clara to transfer the caller to my office manager, Jessica. Don't take a message, just transfer to 555-019-2041. Only take a message if it's after hours.
+
+Clara Onboarding Rep: Got it. Business hour calls transfer to Jessica at 555-019-2041. After hours non-emergency calls take a message. Any specific questions Clara needs to ask for a message?
+
+Mike: Ask for the property address. That's super important for us. Without an address we can't look them up in ServiceTrade.
+
+Clara Onboarding Rep: I will make sure property address is a required field for all non-emergency messages.

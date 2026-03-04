@@ -1,0 +1,134 @@
+{
+  "account_id": "bens-electric",
+  "company_name": "Ben's Electric",
+  "version_from": "v1",
+  "version_to": "v2",
+  "timestamp": "2026-03-04T18:09:36.674Z",
+  "total_changes": 8,
+  "changes": [
+    {
+      "field": "business_hours",
+      "action": "UPDATED",
+      "source": "onboarding",
+      "old_value": {
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "start": "08:00",
+        "end": "17:00",
+        "timezone": "America/Chicago"
+      },
+      "new_value": {
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "start": "07:00",
+        "end": "16:00",
+        "timezone": "America/Chicago"
+      }
+    },
+    {
+      "field": "emergency_definition",
+      "action": "UPDATED",
+      "source": "onboarding",
+      "old_value": [
+        "power outage",
+        "sparking wires",
+        "burning smell",
+        "something dangerous"
+      ],
+      "new_value": [
+        "sparking wires",
+        "burning smells",
+        "power outages",
+        "flooded panel"
+      ]
+    },
+    {
+      "field": "emergency_routing_rules",
+      "action": "UPDATED",
+      "source": "onboarding",
+      "old_value": {
+        "contacts": [
+          {
+            "name": "on-call tech",
+            "phone": null,
+            "role": "on-call tech",
+            "priority": 1
+          }
+        ],
+        "fallback": null
+      },
+      "new_value": {
+        "contacts": [
+          {
+            "name": "Dave",
+            "phone": "5550198822",
+            "role": "dispatcher",
+            "priority": 1
+          }
+        ],
+        "fallback": "text Dave and inform customer that someone will be dispatched within 90 minutes"
+      }
+    },
+    {
+      "field": "non_emergency_routing_rules",
+      "action": "UPDATED",
+      "source": "onboarding",
+      "old_value": {
+        "action": "take their info and call them back the next business day",
+        "details": null
+      },
+      "new_value": {
+        "action": "take name, number, and service needed, inform caller of next morning callback",
+        "details": "office will call back by 9 AM the next morning to schedule"
+      }
+    },
+    {
+      "field": "call_transfer_rules",
+      "action": "ADDED",
+      "source": "onboarding",
+      "old_value": {
+        "timeout_seconds": null,
+        "retries": null,
+        "failure_message": null
+      },
+      "new_value": {
+        "timeout_seconds": null,
+        "retries": null,
+        "failure_message": "we're dispatching someone regardless and they'll be there within 90 minutes"
+      }
+    },
+    {
+      "field": "integration_constraints",
+      "action": "ADDED",
+      "source": "onboarding",
+      "old_value": [],
+      "new_value": [
+        "do not handle appliance repair jobs"
+      ]
+    },
+    {
+      "field": "after_hours_flow_summary",
+      "action": "UPDATED",
+      "source": "onboarding",
+      "old_value": "route emergency calls to on-call tech, non-emergency calls are handled the next business day",
+      "new_value": "take name, number, and service needed, inform caller of next morning callback"
+    },
+    {
+      "field": "notes",
+      "action": "UPDATED",
+      "source": "onboarding",
+      "old_value": "multilingual support options are available, onboarding call will be scheduled to get all specifics dialed in",
+      "new_value": "updated business hours to 7 AM to 4 PM Central for summer"
+    }
+  ]
+}

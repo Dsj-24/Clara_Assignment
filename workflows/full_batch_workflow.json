@@ -1,0 +1,123 @@
+{
+  "name": "Full Batch - Demo + Onboarding Pipeline",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "c1b2c3d4-0001-4000-8000-000000000001",
+      "name": "Start Batch",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 400]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Log batch start\nreturn [{ json: { stage: 'batch_start', timestamp: new Date().toISOString(), message: 'Starting full batch: Pipeline A (demo) then Pipeline B (onboarding)' } }];"
+      },
+      "id": "c1b2c3d4-0001-4000-8000-000000000002",
+      "name": "Log Batch Start",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 400]
+    },
+    {
+      "parameters": {
+        "command": "cd /home/node && node scripts/batch_runner.js --pipeline a --input ./data/demo_transcripts/ 2>&1"
+      },
+      "id": "c1b2c3d4-0001-4000-8000-000000000003",
+      "name": "Run Pipeline A",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [680, 400],
+      "notes": "Executes Pipeline A batch runner: processes all demo transcripts and generates v1 artifacts for each account"
+    },
+    {
+      "parameters": {
+        "jsCode": "const output = $input.first().json.stdout || '';\nconst exitCode = $input.first().json.exitCode;\nconst success = exitCode === 0;\n\nreturn [{ json: {\n  stage: 'pipeline_a_complete',\n  success,\n  exitCode,\n  output: output.slice(-500), // last 500 chars\n  message: success ? 'Pipeline A completed successfully' : 'Pipeline A had errors'\n} }];"
+      },
+      "id": "c1b2c3d4-0001-4000-8000-000000000004",
+      "name": "Check Pipeline A Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [900, 400],
+      "notes": "Checks if Pipeline A completed successfully before proceeding to Pipeline B"
+    },
+    {
+      "parameters": {
+        "command": "cd /home/node && node scripts/batch_runner.js --pipeline b --input ./data/onboarding_transcripts/ 2>&1"
+      },
+      "id": "c1b2c3d4-0001-4000-8000-000000000005",
+      "name": "Run Pipeline B",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [1120, 400],
+      "notes": "Executes Pipeline B batch runner: processes all onboarding transcripts, merges with v1, generates v2 artifacts and changelogs"
+    },
+    {
+      "parameters": {
+        "jsCode": "const output = $input.first().json.stdout || '';\nconst exitCode = $input.first().json.exitCode;\nconst success = exitCode === 0;\n\nreturn [{ json: {\n  stage: 'pipeline_b_complete',\n  success,\n  exitCode,\n  output: output.slice(-500),\n  message: success ? 'Pipeline B completed successfully' : 'Pipeline B had errors'\n} }];"
+      },
+      "id": "c1b2c3d4-0001-4000-8000-000000000006",
+      "name": "Check Pipeline B Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1340, 400]
+    },
+    {
+      "parameters": {
+        "command": "cd /home/node && node scripts/validate_outputs.js 2>&1 && node scripts/validate_prompts.js 2>&1"
+      },
+      "id": "c1b2c3d4-0001-4000-8000-000000000007",
+      "name": "Validate All Outputs",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [1560, 400],
+      "notes": "Runs JSON schema validation and prompt quality checks on all generated outputs"
+    },
+    {
+      "parameters": {
+        "jsCode": "const output = $input.first().json.stdout || '';\nconst exitCode = $input.first().json.exitCode;\n\n// Count accounts in output directory\nconst fs = require('fs');\nconst path = '/home/node/outputs/accounts';\nlet accountCount = 0;\nlet v1Count = 0;\nlet v2Count = 0;\n\ntry {\n  const accounts = fs.readdirSync(path);\n  accountCount = accounts.length;\n  for (const acc of accounts) {\n    if (fs.existsSync(`${path}/${acc}/v1`)) v1Count++;\n    if (fs.existsSync(`${path}/${acc}/v2`)) v2Count++;\n  }\n} catch(e) {}\n\nreturn [{ json: {\n  stage: 'batch_complete',\n  timestamp: new Date().toISOString(),\n  total_accounts: accountCount,\n  v1_created: v1Count,\n  v2_created: v2Count,\n  validation: exitCode === 0 ? 'PASSED' : 'WARNINGS',\n  validation_output: output.slice(-300),\n  message: `Batch complete: ${accountCount} accounts, ${v1Count} v1, ${v2Count} v2`\n} }];"
+      },
+      "id": "c1b2c3d4-0001-4000-8000-000000000008",
+      "name": "Generate Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1780, 400],
+      "notes": "Generates final summary metrics: total accounts, v1/v2 counts, validation status"
+    }
+  ],
+  "connections": {
+    "Start Batch": {
+      "main": [[{ "node": "Log Batch Start", "type": "main", "index": 0 }]]
+    },
+    "Log Batch Start": {
+      "main": [[{ "node": "Run Pipeline A", "type": "main", "index": 0 }]]
+    },
+    "Run Pipeline A": {
+      "main": [[{ "node": "Check Pipeline A Result", "type": "main", "index": 0 }]]
+    },
+    "Check Pipeline A Result": {
+      "main": [[{ "node": "Run Pipeline B", "type": "main", "index": 0 }]]
+    },
+    "Run Pipeline B": {
+      "main": [[{ "node": "Check Pipeline B Result", "type": "main", "index": 0 }]]
+    },
+    "Check Pipeline B Result": {
+      "main": [[{ "node": "Validate All Outputs", "type": "main", "index": 0 }]]
+    },
+    "Validate All Outputs": {
+      "main": [[{ "node": "Generate Summary", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "executionTimeout": 600
+  },
+  "tags": [
+    { "name": "clara-ai" },
+    { "name": "batch" },
+    { "name": "full-pipeline" }
+  ],
+  "meta": {
+    "instanceId": "clara-ai-pipeline"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "clara-ai-pipeline",
+  "version": "1.0.0",
+  "description": "Zero-cost automation pipeline: Demo Call → Retell Agent Draft → Onboarding Updates → Agent Revision",
+  "main": "scripts/batch_runner.js",
+  "scripts": {
+    "pipeline:a": "node scripts/batch_runner.js --pipeline a --input ./data/demo_transcripts/",
+    "pipeline:b": "node scripts/batch_runner.js --pipeline b --input ./data/onboarding_transcripts/",
+    "pipeline:all": "npm run pipeline:a && npm run pipeline:b",
+    "validate": "node scripts/validate_outputs.js",
+    "dashboard": "node dashboard/server.js",
+    "test": "node scripts/validate_outputs.js && node scripts/validate_prompts.js"
+  },
+  "dependencies": {
+    "ajv": "^8.17.0",
+    "diff": "^7.0.0",
+    "dotenv": "^16.4.0",
+    "express": "^4.21.0",
+    "groq-sdk": "^0.8.0",
+    "uuid": "^11.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,31 @@
+Demo Call Transcript - Cascade Fire Protection
+
+Clara Sales Rep: Thanks for hopping on the call. Can you tell me about your company and what services you provide?
+
+Mike (Operations Manager): Sure. We're Cascade Fire Protection. We're based in Portland, Oregon. We do fire sprinkler installation, inspection, and repair. We also handle fire alarm systems and fire extinguisher service. We cover commercial and industrial properties.
+
+Clara Sales Rep: Great. And what's your current challenge with phone calls?
+
+Mike: Our biggest problem is after-hours emergency calls. We get calls about sprinkler leaks, system malfunctions, fire alarm going off, stuff like that. Right now those calls go to an answering service but they're terrible. They get the details wrong, they take forever to relay the message. By the time our tech gets the info, the client is already furious.
+
+Clara Sales Rep: I totally understand. Those emergency calls are time-sensitive. What would you want to happen when an emergency call comes in after hours?
+
+Mike: If it's a sprinkler leak or a fire alarm activation, those are emergencies. We need those transferred directly to our on-call dispatcher. If it's something like routine inspection scheduling or a quote request, that can wait until the next day.
+
+Clara Sales Rep: And what about your business hours?
+
+Mike: We're open Monday through Friday, 7 AM to 4 PM Pacific time. But we have on-call coverage 24/7 for emergencies.
+
+Clara Sales Rep: Do you use any particular software for job management?
+
+Mike: Yeah we use ServiceTrade for all our job tracking and dispatching.
+
+Clara Sales Rep: Good to know. Let me show you a quick demo of how Clara would handle one of these calls...
+
+[Demo plays]
+
+Mike: That's pretty slick. Can it differentiate between like a sprinkler leak, which is urgent, versus someone wanting to schedule an annual inspection?
+
+Clara Sales Rep: Absolutely. That's exactly what we configure during onboarding. We'll define what counts as an emergency for your business specifically.
+
+Mike: Alright, I think this could really help us. Let's set up the onboarding call.

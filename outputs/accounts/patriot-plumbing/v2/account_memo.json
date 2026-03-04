@@ -1,0 +1,65 @@
+{
+  "company_name": "Patriot Plumbing Co",
+  "business_hours": {
+    "days": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ],
+    "start": "07:00",
+    "end": "18:00",
+    "timezone": "America/Phoenix"
+  },
+  "office_address": null,
+  "services_supported": [
+    "plumbing",
+    "water heaters",
+    "pipe repair",
+    "drain cleaning",
+    "sewer line work",
+    "leak detection"
+  ],
+  "emergency_definition": [
+    "burst pipes",
+    "sewer backups",
+    "gas leaks",
+    "no hot water if infant or elderly person in the house"
+  ],
+  "emergency_routing_rules": {
+    "contacts": [
+      {
+        "name": "Dave",
+        "phone": "555-019-4455",
+        "role": "owner",
+        "priority": 1
+      }
+    ],
+    "fallback": "instruct caller to shut off main water valve if leak, and Patriot Plumbing will call back in 5 minutes"
+  },
+  "non_emergency_routing_rules": {
+    "action": "take detailed message with name, phone, address, and issue",
+    "details": "no transfers during business hours, just message taking for review in batches"
+  },
+  "call_transfer_rules": {
+    "timeout_seconds": null,
+    "retries": null,
+    "failure_message": null
+  },
+  "integration_constraints": [
+    "do not service outside of Maricopa County"
+  ],
+  "after_hours_flow_summary": "emergency calls go to owner or senior tech, non-emergency calls wait until morning",
+  "office_hours_flow_summary": "AI takes detailed messages for lead collection, no transfers",
+  "questions_or_unknowns": [
+    "phone numbers for Dave and Senior Tech",
+    "how non-emergency calls are handled during office hours"
+  ],
+  "notes": "Patriot Plumbing has specific emergency triggers and routing rules, and does not service outside of Maricopa County",
+  "account_id": "patriot-plumbing",
+  "version": "v2",
+  "source": "onboarding",
+  "extracted_at": "2026-03-04T18:09:40.882Z"
+}

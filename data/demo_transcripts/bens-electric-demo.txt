@@ -1,0 +1,35 @@
+Demo Call Transcript - Ben's Electric
+
+Clara Sales Rep: Hi, thanks for taking the time to chat with us today. Could you start by telling me a little bit about Ben's Electric and what you guys do?
+
+Ben (Owner): Yeah sure, we're an electrical contracting company based out of Dallas, Texas. We do residential and commercial electrical work. We handle everything from panel upgrades, rewiring, new construction electrical, lighting, generators, and we also do emergency electrical repairs.
+
+Clara Sales Rep: That's great. So you handle emergency calls as well?
+
+Ben: Yeah, absolutely. If someone's got a power outage or sparking wires or something dangerous, we need to get someone out there. Those come in at all hours, weekends too.
+
+Clara Sales Rep: Got it. And how are you currently handling your inbound calls?
+
+Ben: Right now it's kind of a mess honestly. During the day my office manager Sarah picks up, but after hours it goes to voicemail. And I've lost jobs because people call at 9 PM with an emergency and nobody answers. They just call the next guy.
+
+Clara Sales Rep: That's exactly the kind of problem Clara solves. So what would be your ideal setup? If someone calls after hours with an emergency, what should happen?
+
+Ben: Ideally, if it's a real emergency, like sparking, burning smell, power out, something dangerous, we need to get that call to our on-call tech right away. If it's not urgent, just take their info and we'll call them back the next business day.
+
+Clara Sales Rep: Makes sense. And your business hours?
+
+Ben: We're open Monday through Friday, 8 AM to 5 PM. Central time.
+
+Clara Sales Rep: Perfect. Let me show you how Clara would handle a call. I'll play a quick demo for you...
+
+[Demo plays]
+
+Ben: That actually sounds really natural. I'm impressed. One thing though, can it handle Spanish speakers? We get some calls in Spanish.
+
+Clara Sales Rep: That's a great question. We do have multilingual support options. I can look into that for you during onboarding.
+
+Ben: Alright sounds good. What's the next step?
+
+Clara Sales Rep: If you'd like to move forward, we can schedule an onboarding call where we'll get all the specifics dialed in. Your exact routing, your on-call numbers, everything.
+
+Ben: Let's do it.

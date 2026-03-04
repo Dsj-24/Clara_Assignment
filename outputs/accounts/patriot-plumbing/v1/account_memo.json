@@ -1,0 +1,70 @@
+{
+  "company_name": "Patriot Plumbing Co",
+  "business_hours": {
+    "days": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ],
+    "start": "07:00",
+    "end": "18:00",
+    "timezone": "America/Phoenix"
+  },
+  "office_address": null,
+  "services_supported": [
+    "plumbing",
+    "water heaters",
+    "pipe repair",
+    "drain cleaning",
+    "sewer line work",
+    "leak detection"
+  ],
+  "emergency_definition": [
+    "burst pipe",
+    "sewer backup"
+  ],
+  "emergency_routing_rules": {
+    "contacts": [
+      {
+        "name": "Dave",
+        "phone": null,
+        "role": "Owner",
+        "priority": 1
+      },
+      {
+        "name": "Senior Tech",
+        "phone": null,
+        "role": "Senior Tech",
+        "priority": 2
+      }
+    ],
+    "fallback": null
+  },
+  "non_emergency_routing_rules": {
+    "action": "wait until morning",
+    "details": null
+  },
+  "call_transfer_rules": {
+    "timeout_seconds": null,
+    "retries": null,
+    "failure_message": null
+  },
+  "integration_constraints": [
+    "QuickBooks for invoicing",
+    "shared Google Calendar for scheduling"
+  ],
+  "after_hours_flow_summary": "emergency calls go to owner or senior tech, non-emergency calls wait until morning",
+  "office_hours_flow_summary": null,
+  "questions_or_unknowns": [
+    "phone numbers for Dave and Senior Tech",
+    "how non-emergency calls are handled during office hours"
+  ],
+  "notes": "current phone system is not working well, owner wants emergency calls to be handled promptly",
+  "account_id": "patriot-plumbing",
+  "version": "v1",
+  "source": "demo",
+  "extracted_at": "2026-03-04T18:09:32.777Z"
+}

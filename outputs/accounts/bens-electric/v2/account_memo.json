@@ -1,0 +1,67 @@
+{
+  "company_name": "Ben's Electric",
+  "business_hours": {
+    "days": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "start": "07:00",
+    "end": "16:00",
+    "timezone": "America/Chicago"
+  },
+  "office_address": null,
+  "services_supported": [
+    "residential electrical work",
+    "commercial electrical work",
+    "panel upgrades",
+    "rewiring",
+    "new construction electrical",
+    "lighting",
+    "generators",
+    "emergency electrical repairs"
+  ],
+  "emergency_definition": [
+    "sparking wires",
+    "burning smells",
+    "power outages",
+    "flooded panel"
+  ],
+  "emergency_routing_rules": {
+    "contacts": [
+      {
+        "name": "Dave",
+        "phone": "5550198822",
+        "role": "dispatcher",
+        "priority": 1
+      }
+    ],
+    "fallback": "text Dave and inform customer that someone will be dispatched within 90 minutes"
+  },
+  "non_emergency_routing_rules": {
+    "action": "take name, number, and service needed, inform caller of next morning callback",
+    "details": "office will call back by 9 AM the next morning to schedule"
+  },
+  "call_transfer_rules": {
+    "timeout_seconds": null,
+    "retries": null,
+    "failure_message": "we're dispatching someone regardless and they'll be there within 90 minutes"
+  },
+  "integration_constraints": [
+    "do not handle appliance repair jobs"
+  ],
+  "after_hours_flow_summary": "take name, number, and service needed, inform caller of next morning callback",
+  "office_hours_flow_summary": null,
+  "questions_or_unknowns": [
+    "on-call tech's phone number",
+    "office address",
+    "exact routing rules"
+  ],
+  "notes": "updated business hours to 7 AM to 4 PM Central for summer",
+  "account_id": "bens-electric",
+  "version": "v2",
+  "source": "onboarding",
+  "extracted_at": "2026-03-04T18:09:36.672Z"
+}
